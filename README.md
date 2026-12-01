@@ -1,37 +1,62 @@
-Solutions to Advent of Code puzzles.
-Only supporting 2024 right now, but easy to generalize to any year with some light restructuring.
+Solutions to Advent of Code puzzles, organized by year (`aoc/y2024`, `aoc/y2026`, ...).
 
-# Quick start
-First follow [these instructions](https://github.com/jonathanpaulson/AdventOfCode/blob/8b7f4937ac5517ae3699d20702044c15a7faed22/get_input.py#L12C1-L16C45) and set your `AOC_COOKIE` environment variable to this value.
-
-```console
-export AOC_COOKIE=<session cookie>
-```
-
-All instructions here assume you have [uv](https://docs.astral.sh/uv/) installed.
+# Setup
+Install [uv](https://docs.astral.sh/uv/) and [direnv](https://direnv.net/), then from the repo root run
 
 ```console
-uv sync
+direnv allow
 ```
 
-Then to see command line options you can run
+This installs the project into `.venv` and puts it on your `PATH` whenever you're in this directory, so `aoc`, `python` and `pytest` work without `uv run`.
+Without direnv, run `uv sync` and prefix the commands below with `uv run`.
+
+Puzzle inputs are downloaded using your Advent of Code session cookie.
+While logged in to [adventofcode.com](https://adventofcode.com), open your browser's developer tools, find the `session` cookie under the site's stored cookies, and put its value in a `.env` file in the repo root:
 
 ```console
-uv run aoc --help                                                                                                                   ─╯
-usage: Advent of Code [-h] day {1,2}
-
-positional arguments:
-  day         Day of the advent calendar to solve
-  {1,2}       Which of the two daily puzzles to solve
-
-options:
-  -h, --help  show this help message and exit
+AOC_COOKIE=<session cookie>
 ```
 
-So e.g. you could run
+direnv loads this automatically, and `.env` is git-ignored.
+The cookie expires after about a month, so expect to refresh it each December.
+Inputs are cached in `.cache/` after the first download.
+
+# Usage
+Solve a puzzle with `aoc run <day> <puzzle>`. The year defaults to the current year.
 
 ```console
-uv run aoc 1 1
+aoc run 1 1               # day 1, puzzle 1 of this year
+aoc run 1 2 --year 2024   # day 1, puzzle 2 of 2024
 ```
 
-to solve the first puzzle from the first day of the calendar.
+Preview the first lines of a day's input with `aoc fetch`:
+
+```console
+aoc fetch 1 --head 5
+```
+
+Run `aoc --help` or `aoc run --help` for all options.
+
+# Adding a solution
+Create `aoc/y<year>/day<NN>.py` (or a `day<NN>/` package), with the day zero-padded to two digits, defining `puzzle1` and `puzzle2`.
+Each takes the raw input string and returns the answer.
+The `parse_input` decorator and helpers in `aoc/parsers.py` convert the raw input to a more useful type:
+
+```python
+from aoc.parsers import parse_input, splitlines
+
+
+@parse_input(splitlines(int))
+def puzzle1(numbers: list[int]) -> int:
+    ...
+```
+
+# Testing
+Known answers live in `tests/test_answers.py`, keyed by year, then day.
+Each puzzle runs as its own test case, named like `2026-day01-puzzle2`, so `-k` selects a subset:
+
+```console
+pytest                  # everything (slow)
+pytest -k 2026          # one year
+pytest -k 2026-day01    # one day
+```
