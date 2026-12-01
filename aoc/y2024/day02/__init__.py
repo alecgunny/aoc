@@ -1,4 +1,4 @@
-from aoc.utils import parse_input
+from aoc.parsers import parse_input
 
 __all__ = ["puzzle1", "puzzle2"]
 

@@ -3,7 +3,7 @@ from typing import NamedTuple, Literal, Union
 
 from tqdm import trange
 
-from aoc.utils import parse_input
+from aoc.parsers import parse_input
 
 Direction = Literal["^", "V", ">", "<"]
 

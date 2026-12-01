@@ -2,3 +2,5 @@
 *.pyc
 .cache
 .pytest_cache
+.codegpt
+.env

@@ -1,20 +1,26 @@
-[tool.poetry]
+[project]
 name = "aoc"
 version = "0.0.24"
 description = "Advent of Code"
-authors = ["Alec Gunny"]
+authors = [{ name = "Alec Gunny" }]
+requires-python = ">=3.14"
+dependencies = [
+    "jsonargparse>=4.53.0",
+    "requests>=2.34",
+    "tqdm>=4.70",
+]
 
-[tool.poetry.scripts]
-aoc = "aoc.__main__:cli"
+[project.scripts]
+aoc = "aoc.cli:cli"
 
-[tool.poetry.dependencies]
-python = "^3.10"
-requests = "^2.32.3"
-tqdm = "^4.67.1"
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.3.4"
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""

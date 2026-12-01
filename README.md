@@ -8,17 +8,16 @@ First follow [these instructions](https://github.com/jonathanpaulson/AdventOfCod
 export AOC_COOKIE=<session cookie>
 ```
 
-All instructions here assume you have [Poetry](https://python-poetry.org/) installed.
-Technically, all of this would be pip installable with `python -m pip install -e .`, but I won't document that route here.
+All instructions here assume you have [uv](https://docs.astral.sh/uv/) installed.
 
 ```console
-python -m poetry install
+uv sync
 ```
 
 Then to see command line options you can run
 
 ```console
-poetry run aoc --help                                                                                                                   ─╯
+uv run aoc --help                                                                                                                   ─╯
 usage: Advent of Code [-h] day {1,2}
 
 positional arguments:
@@ -32,7 +31,7 @@ options:
 So e.g. you could run
 
 ```console
-poetry run python aoc 1 1
+uv run aoc 1 1
 ```
 
 to solve the first puzzle from the first day of the calendar.

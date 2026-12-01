@@ -1,6 +1,6 @@
 from itertools import zip_longest
 
-from aoc.utils import parse_input
+from aoc.parsers import parse_input
 
 def make_disk(image: list[int]) -> tuple[list[int], dict[int, int]]:
     disk: list[int] = []

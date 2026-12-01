@@ -1,5 +1,5 @@
 from collections import defaultdict
-from aoc.utils import parse_input
+from aoc.parsers import parse_input
 
 
 def parse(input: str) -> tuple[dict[int, list[int]], list[list[int]]]:

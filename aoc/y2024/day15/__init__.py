@@ -1,7 +1,7 @@
 from functools import wraps
 from typing import Callable, Literal, NamedTuple
 
-from aoc.utils import parse_input
+from aoc.parsers import parse_input
 
 Direction = Literal["<", ">", "^", "V"]
 

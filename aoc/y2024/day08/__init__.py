@@ -2,7 +2,7 @@ from math import gcd
 from collections import defaultdict
 from itertools import combinations
 
-from aoc.utils import parse_input
+from aoc.parsers import parse_input
 
 
 def parse(input: str) -> list[list[str]]:

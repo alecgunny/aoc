@@ -2,7 +2,7 @@ import operator
 from collections.abc import Callable
 from itertools import product
 
-from aoc.utils import parse_input
+from aoc.parsers import parse_input
 
 Operator = Callable[[int, int], int]
 Equations = list[tuple[int, list[int]]]
