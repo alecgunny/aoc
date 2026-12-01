@@ -1,5 +1,10 @@
 Solutions to Advent of Code puzzles, organized by year (`aoc/y2024`, `aoc/y2026`, ...).
 
+# My personal rules
+- No AI usage for solutions. Strictly using Claude for CLI helpers and other infra stuff that help make starting each day more frictionless.
+- Stick to stdlib as much as possible in solutions. Visibility helpers like `tqdm` are fair game for keeping track of how long solutions will take or if they're stuck somehow.
+- Puzzles that can be obviously framed as matrix problems are fair to use `numpy` on, since practicing how to efficiently array-ify a problem is a fun and useful exercise in and of itself.
+
 # Setup
 Install [uv](https://docs.astral.sh/uv/) and [direnv](https://direnv.net/), then from the repo root run
 
