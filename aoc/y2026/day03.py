@@ -1,6 +1,20 @@
 from aoc.parsers import parse_input
 
 
+def get_corners(row: int, col: int, row_step: int, col_step: int) -> bool:
+    """
+    Corners of a square whose top-left corner is at (row, col) and whose
+    top-right corner is at (row + row_step, col + col_step). Note that setting
+    row_step to 0 corresponds to the axis-aligned case.
+    """
+    assert col_step > 0
+    return set([
+        (row + row_step, col + col_step),
+        (row + col_step, col - row_step),
+        (row + row_step + col_step, col + col_step - row_step)
+    ])
+
+
 class Grid:
     def __init__(self, input: str):
         rows = input.splitlines(keepends=False)
@@ -14,11 +28,7 @@ class Grid:
         return self.num_rows - row, self.num_cols - col
 
     def check_square(self, row: int, col: int, row_step: int, col_step: int) -> bool:
-        corners = set([
-            (row + row_step, col + col_step),
-            (row + col_step, col - row_step),
-            (row + row_step + col_step, col + col_step - row_step)
-        ])
+        corners = get_corners(row, col, row_step, col_step)
         return not bool(corners - self.trees)
 
 
@@ -28,7 +38,7 @@ def puzzle1(grid: Grid) -> int:
     for (row, col) in list(grid.trees):
         margin = min(grid.margins(row, col))
         for i in range(1, margin):
-            if grid.check_square(row, col, i, 0):
+            if grid.check_square(row, col, 0, i):
                 count += 1
     return count
 
@@ -38,7 +48,6 @@ def puzzle2(grid: Grid) -> int:
     count = 0
     for (row, col) in list(grid.trees):
         _, xmargin = grid.margins(row, col)
-
         for col_step in range(1, xmargin):
             # check up to the largest diagonal square this grid could fit
             max_row_step = min(grid.num_rows - row - col_step, col + 1)
