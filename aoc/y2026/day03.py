@@ -91,10 +91,8 @@ class FastGrid:
         cols = self.rows[row]
         count = 0
         for col1, col2 in combinations(cols, 2):
-            size = col2 - col1
-            if row + size > self.num_rows:
-                continue
-            if (row + size, col1) in self.trees and (row + size, col2) in self.trees:
+            bottom = row  + col2 - col1
+            if (bottom, col1) in self.trees and (bottom, col2) in self.trees:
                 count += 1
         return count
 
